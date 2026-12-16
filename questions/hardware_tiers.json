@@ -1,0 +1,293 @@
+{
+  "title": "Three Hardware Tiers Quiz",
+  "questions": [
+    {
+      "category": "Definitions",
+      "question": "How many hardware tiers does the taxonomy define?",
+      "options": [
+        "3",
+        "5",
+        "2",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Tier 1 (64-bit server-class), Tier 2 (32-bit embedded-class), Tier 3 (accelerator-attached)."
+    },
+    {
+      "category": "Definitions",
+      "question": "Which tier groups the 64-bit, server-class nodes?",
+      "options": [
+        "Tier 1 (64-bit, server-class)",
+        "No tier",
+        "Tier 2 (32-bit, embedded-class)",
+        "Tier 3 (accelerator-attached)"
+      ],
+      "answer": 0,
+      "explanation": "Tier 1 covers x86_64 and AArch64 server-class nodes."
+    },
+    {
+      "category": "Definitions",
+      "question": "Which tier groups the 32-bit, embedded-class nodes?",
+      "options": [
+        "Tier 2 (32-bit, embedded-class)",
+        "No tier",
+        "Tier 1 (64-bit, server-class)",
+        "Tier 3 (accelerator-attached)"
+      ],
+      "answer": 0,
+      "explanation": "Tier 2 covers ARMv7 boards."
+    },
+    {
+      "category": "Definitions",
+      "question": "Which tier groups the FPGAs and NPUs?",
+      "options": [
+        "No tier",
+        "Tier 1 (64-bit, server-class)",
+        "Tier 2 (32-bit, embedded-class)",
+        "Tier 3 (accelerator-attached)"
+      ],
+      "answer": 3,
+      "explanation": "Tier 3 covers accelerator-attached hardware."
+    },
+    {
+      "category": "Definitions",
+      "question": "Which architectures belong to Tier 1?",
+      "options": [
+        "x86_64 and AArch64",
+        "FPGA and NPU",
+        "x86_64 and ARMv7",
+        "ARMv7 and AArch64"
+      ],
+      "answer": 0,
+      "explanation": "Both 64-bit families are Tier 1."
+    },
+    {
+      "category": "Definitions",
+      "question": "Which architecture belongs to Tier 2?",
+      "options": [
+        "AArch64",
+        "x86_64",
+        "RISC-V",
+        "ARMv7"
+      ],
+      "answer": 3,
+      "explanation": "ARMv7 is the 32-bit embedded-class architecture."
+    },
+    {
+      "category": "Definitions",
+      "question": "Which hardware belongs to Tier 3?",
+      "options": [
+        "ARMv7 boards",
+        "FPGAs and NPUs",
+        "x86_64 servers",
+        "Cloud VMs"
+      ],
+      "answer": 1,
+      "explanation": "Tier 3 is accelerator-attached silicon."
+    },
+    {
+      "category": "Tier 1",
+      "question": "What do Tier 1 nodes offer in terms of Kubernetes support?",
+      "options": [
+        "Only bare-metal workloads",
+        "Full support, plenty of address space, run almost anything",
+        "No container support",
+        "Only inference workloads"
+      ],
+      "answer": 1,
+      "explanation": "Tier 1 is the comfortable, mainstream tier."
+    },
+    {
+      "category": "Tier 1",
+      "question": "In the Grid'5000 Toulouse topology, which tier do the montcalm Xeon nodes belong to?",
+      "options": [
+        "Tier 3 (accelerator-attached)",
+        "No tier",
+        "Tier 1 (64-bit, server-class)",
+        "Tier 2 (32-bit, embedded-class)"
+      ],
+      "answer": 2,
+      "explanation": "montcalm is x86_64, so Tier 1."
+    },
+    {
+      "category": "Tier 1",
+      "question": "In the Grid'5000 Toulouse topology, which tier do the estats Jetson AGX Xavier nodes belong to?",
+      "options": [
+        "No tier",
+        "Tier 1 (64-bit, server-class)",
+        "Tier 3 (accelerator-attached)",
+        "Tier 2 (32-bit, embedded-class)"
+      ],
+      "answer": 1,
+      "explanation": "estats nodes are AArch64, so Tier 1. Their GPU shares unified memory with the CPU."
+    },
+    {
+      "category": "Tier 2",
+      "question": "Why are Tier 2 nodes increasingly hard to use with modern container platforms?",
+      "options": [
+        "Modern container distributions dropped support for 32-bit ARM",
+        "They have no network interface",
+        "They cannot run Linux",
+        "They are too fast for containers"
+      ],
+      "answer": 0,
+      "explanation": "This is the 32-bit surprise: ARMv7 boards often cannot run current container platforms."
+    },
+    {
+      "category": "Tier 2",
+      "question": "What are Tier 2 boards typically valued for at the edge?",
+      "options": [
+        "Being cheap, low-power and widespread",
+        "Having terabytes of RAM",
+        "Running only in the cloud",
+        "Having built-in NPUs"
+      ],
+      "answer": 0,
+      "explanation": "They are everywhere at the edge, but come with real software limits."
+    },
+    {
+      "category": "Tier 2",
+      "question": "Which Cortex core found on a Pynq-Z1 or Zedboard places the host in Tier 2?",
+      "options": [
+        "Xeon Silver",
+        "Carmel",
+        "Cortex-A53 (AArch64)",
+        "Cortex-A9 (ARMv7)"
+      ],
+      "answer": 3,
+      "explanation": "Cortex-A9 is a 32-bit ARMv7 core. Cortex-A53 is 64-bit."
+    },
+    {
+      "category": "Tier 2",
+      "question": "Which of these hosts would be placed in Tier 2?",
+      "options": [
+        "A dual-socket Xeon server",
+        "A Pynq-Z1 with a dual Cortex-A9",
+        "A Jetson AGX Xavier",
+        "A ZCU102 with Cortex-A53 cores"
+      ],
+      "answer": 1,
+      "explanation": "Cortex-A9 means ARMv7, so Tier 2."
+    },
+    {
+      "category": "Tier 3",
+      "question": "What do Tier 3 devices lack?",
+      "options": [
+        "Any power supply",
+        "Any memory",
+        "An operating system of their own",
+        "Any silicon"
+      ],
+      "answer": 2,
+      "explanation": "They ride along as sub-nodes on a Tier 1 or Tier 2 host."
+    },
+    {
+      "category": "Tier 3",
+      "question": "Where does a Tier 3 accelerator live in the topology?",
+      "options": [
+        "As a sub-node of a Tier 1 or Tier 2 host",
+        "As a standalone cluster",
+        "Outside the topology",
+        "As a replacement for the orchestrator"
+      ],
+      "answer": 0,
+      "explanation": "Accelerators are attached to a host node."
+    },
+    {
+      "category": "Tier 3",
+      "question": "Which FPGA board on the original testbed hosts its FPGA on an ARMv7 Tier 2 host?",
+      "options": [
+        "ZCU102 (XCZU9EG)",
+        "KV260 (XCZU5EV)",
+        "Jetson AGX Xavier",
+        "Pynq-Z1 (XC7Z020)"
+      ],
+      "answer": 3,
+      "explanation": "The Pynq-Z1 uses Cortex-A9 cores. ZCU102 and KV260 use AArch64 cores."
+    },
+    {
+      "category": "Tier 3",
+      "question": "What is the NPU on the i.MX 8M Plus board rated at?",
+      "options": [
+        "23 TOPS",
+        "2.3 TOPS",
+        "0.5 TOPS",
+        "230 TOPS"
+      ],
+      "answer": 1,
+      "explanation": "node_imx8mp carries a 2.3 TOPS NPU, attached to an AArch64 host."
+    },
+    {
+      "category": "The binary wall",
+      "question": "Why is the boundary between tiers described as a hard compatibility wall?",
+      "options": [
+        "A container image built for one tier will not run on another",
+        "Tiers use different network cables",
+        "Tiers forbid encryption",
+        "Tiers cannot share a datacenter"
+      ],
+      "answer": 0,
+      "explanation": "Binary compatibility is architecture-specific."
+    },
+    {
+      "category": "The binary wall",
+      "question": "Why does modeling the tier as a typed property help?",
+      "options": [
+        "It hides hardware from the scheduler",
+        "It removes the need for containers",
+        "It makes nodes faster",
+        "It can be checked automatically before deployment"
+      ],
+      "answer": 3,
+      "explanation": "Instead of discovering the wall during an incident, the audit finds it upfront."
+    },
+    {
+      "category": "The binary wall",
+      "question": "Which rule flags an ARMv7 node that has no 64-bit container support?",
+      "options": [
+        "SCALE-001",
+        "ARCH-001",
+        "MEM-001",
+        "ORCH-003"
+      ],
+      "answer": 1,
+      "explanation": "ARCH-001 is CRITICAL."
+    },
+    {
+      "category": "The binary wall",
+      "question": "Which rule flags an ARM32 node declared as a K3s server?",
+      "options": [
+        "ACCEL-001",
+        "REDUND-002",
+        "COMPAT-001",
+        "CPU-002"
+      ],
+      "answer": 2,
+      "explanation": "COMPAT-001 is CRITICAL."
+    },
+    {
+      "category": "The binary wall",
+      "question": "Which rule flags a mix of 32-bit and 64-bit nodes in the same K3s cluster?",
+      "options": [
+        "ORCH-004",
+        "ARCH-004",
+        "MEM-003",
+        "ARCH-003"
+      ],
+      "answer": 3,
+      "explanation": "ARCH-003 is a WARNING."
+    },
+    {
+      "category": "The binary wall",
+      "question": "Which rule flags an accelerator host with less than 2 GiB of RAM?",
+      "options": [
+        "MEM-001",
+        "ACCEL-003",
+        "CPU-001",
+        "ACCEL-002"
+      ],
+      "answer": 1,
+      "explanation": "ACCEL-003 is a WARNING: PS/PL contention on small boards."
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "title": "K3s, Accelerators and Architectures Quiz",
+  "questions": [
+    {
+      "category": "K3s",
+      "question": "What is K3s?",
+      "options": [
+        "A lightweight, certified Kubernetes distribution packaged as a single small binary",
+        "A container runtime that replaces containerd",
+        "A hypervisor for edge devices",
+        "A package manager for Helm charts"
+      ],
+      "answer": 0,
+      "explanation": "K3s is a CNCF-hosted lightweight Kubernetes distribution designed for edge, IoT and resource-constrained hosts."
+    },
+    {
+      "category": "K3s",
+      "question": "In a K3s cluster, which role runs the control plane?",
+      "options": [
+        "Server node",
+        "Agent node",
+        "Worker-only node",
+        "Ingress node"
+      ],
+      "answer": 0,
+      "explanation": "Server nodes run the control plane. Agent nodes only run workloads."
+    },
+    {
+      "category": "K3s",
+      "question": "Which datastore does a single-server K3s use by default?",
+      "options": [
+        "etcd",
+        "Redis",
+        "PostgreSQL",
+        "SQLite"
+      ],
+      "answer": 3,
+      "explanation": "Embedded SQLite by default. Embedded etcd is used for high-availability setups."
+    },
+    {
+      "category": "K3s",
+      "question": "How many server nodes are recommended for a high-availability K3s control plane with embedded etcd?",
+      "options": [
+        "An odd number, at least 3",
+        "Any even number",
+        "1",
+        "2"
+      ],
+      "answer": 0,
+      "explanation": "etcd needs a quorum, so an odd number of servers (3, 5, ...) is recommended."
+    },
+    {
+      "category": "K3s",
+      "question": "Which port does the Kubernetes API server listen on by default in K3s?",
+      "options": [
+        "443",
+        "8080",
+        "80",
+        "6443"
+      ],
+      "answer": 3,
+      "explanation": "The K3s API server listens on port 6443."
+    },
+    {
+      "category": "K3s",
+      "question": "Which container runtime is bundled with K3s by default?",
+      "options": [
+        "Podman",
+        "containerd",
+        "CRI-O",
+        "Docker Engine"
+      ],
+      "answer": 1,
+      "explanation": "K3s ships with containerd."
+    },
+    {
+      "category": "K3s",
+      "question": "Which CNI plugin does K3s use by default?",
+      "options": [
+        "Cilium",
+        "Calico",
+        "Flannel",
+        "Weave"
+      ],
+      "answer": 2,
+      "explanation": "Flannel is the default CNI in K3s."
+    },
+    {
+      "category": "K3s",
+      "question": "What is the purpose of a taint on a K3s node?",
+      "options": [
+        "To repel pods that do not tolerate it",
+        "To disable the kubelet",
+        "To increase the node's RAM limit",
+        "To encrypt node traffic"
+      ],
+      "answer": 0,
+      "explanation": "Taints keep pods away unless they carry a matching toleration, useful for fragile or special nodes."
+    },
+    {
+      "category": "Accelerators",
+      "question": "What does FPGA stand for?",
+      "options": [
+        "Field-Programmable Gate Array",
+        "Fixed Parallel General Accelerator",
+        "Flexible Peripheral Gateway Architecture",
+        "Fast Processing Graphics Adapter"
+      ],
+      "answer": 0,
+      "explanation": "An FPGA is a chip whose logic can be reconfigured after manufacturing."
+    },
+    {
+      "category": "Accelerators",
+      "question": "What does NPU stand for?",
+      "options": [
+        "Numeric Parallel Unit",
+        "Network Packet Unit",
+        "Node Power Utility",
+        "Neural Processing Unit"
+      ],
+      "answer": 3,
+      "explanation": "An NPU is dedicated silicon for neural network inference."
+    },
+    {
+      "category": "Accelerators",
+      "question": "What file configures an FPGA with a new hardware design?",
+      "options": [
+        "A bitstream",
+        "A kernel module",
+        "A container image",
+        "A Helm chart"
+      ],
+      "answer": 0,
+      "explanation": "The bitstream programs the FPGA fabric. It is specific to the target device."
+    },
+    {
+      "category": "Accelerators",
+      "question": "Why are FPGA bitstreams generally not portable?",
+      "options": [
+        "They need a GPU to load",
+        "They are encrypted by default",
+        "They only work on x86_64",
+        "They target a specific FPGA device and fabric"
+      ],
+      "answer": 3,
+      "explanation": "A bitstream built for one device family generally cannot be loaded on another."
+    },
+    {
+      "category": "Accelerators",
+      "question": "What do the letters PS and PL refer to on a Xilinx Zynq SoC?",
+      "options": [
+        "Parallel Stack and Pipeline Loop",
+        "Power Supply and Packet Layer",
+        "Processing System and Programmable Logic",
+        "Primary Storage and Persistent Log"
+      ],
+      "answer": 2,
+      "explanation": "PS is the ARM processor side, PL is the FPGA fabric. They share memory, which can cause contention on small boards."
+    },
+    {
+      "category": "Accelerators",
+      "question": "What does the unit TOPS measure for an NPU?",
+      "options": [
+        "Thread occupancy per slot",
+        "Total output per socket",
+        "Tera operations per second",
+        "Tasks over processing stages"
+      ],
+      "answer": 2,
+      "explanation": "TOPS is a throughput metric: trillions of operations per second."
+    },
+    {
+      "category": "Accelerators",
+      "question": "Why can a single NPU in a cluster be a risk?",
+      "options": [
+        "It is a single point of failure for inference workloads",
+        "It overheats all other nodes",
+        "It blocks CPU scheduling",
+        "It disables the orchestrator"
+      ],
+      "answer": 0,
+      "explanation": "If the only NPU fails, inference pipelines that depend on it have no failover."
+    },
+    {
+      "category": "Accelerators",
+      "question": "Which accelerator type is best known for massively parallel floating-point workloads?",
+      "options": [
+        "UART",
+        "GPU",
+        "RTC",
+        "TPM"
+      ],
+      "answer": 1,
+      "explanation": "GPUs have thousands of small cores suited to parallel computation."
+    },
+    {
+      "category": "Accelerators",
+      "question": "On an Nvidia Jetson AGX Xavier, how do the CPU and GPU share memory?",
+      "options": [
+        "They share one unified memory pool",
+        "The CPU has no RAM",
+        "They have fully separate memories",
+        "The GPU uses only SSD storage"
+      ],
+      "answer": 0,
+      "explanation": "Jetson SoCs use unified memory between CPU and GPU."
+    },
+    {
+      "category": "ARM32 / ARMv7",
+      "question": "How many bits wide are ARMv7 general-purpose registers?",
+      "options": [
+        "64",
+        "128",
+        "32",
+        "16"
+      ],
+      "answer": 2,
+      "explanation": "ARMv7 is a 32-bit architecture."
+    },
+    {
+      "category": "ARM32 / ARMv7",
+      "question": "What is the theoretical maximum address space of a 32-bit processor?",
+      "options": [
+        "16 EiB",
+        "512 MiB",
+        "4 GiB",
+        "64 GiB"
+      ],
+      "answer": 2,
+      "explanation": "2^32 bytes equals 4 GiB."
+    },
+    {
+      "category": "ARM32 / ARMv7",
+      "question": "What does uname -m typically print on a 32-bit ARMv7 Linux board?",
+      "options": [
+        "aarch64",
+        "i386",
+        "x86_64",
+        "armv7l"
+      ],
+      "answer": 3,
+      "explanation": "armv7l means 32-bit little-endian ARMv7."
+    },
+    {
+      "category": "ARM32 / ARMv7",
+      "question": "Which Docker platform string targets 32-bit ARMv7?",
+      "options": [
+        "linux/riscv64",
+        "linux/arm/v7",
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "answer": 1,
+      "explanation": "linux/arm/v7 is the platform for 32-bit ARM."
+    },
+    {
+      "category": "ARM32 / ARMv7",
+      "question": "Why is mixing 32-bit and 64-bit nodes in one cluster risky?",
+      "options": [
+        "Container images are architecture-specific",
+        "32-bit nodes cannot use the network",
+        "Kubernetes forbids it",
+        "64-bit nodes cannot run containers"
+      ],
+      "answer": 0,
+      "explanation": "An image built for one architecture will not run on another unless a multi-arch image is provided."
+    },
+    {
+      "category": "x86_64 / AArch64",
+      "question": "Which instruction set is also called AMD64?",
+      "options": [
+        "x86_64",
+        "ARMv7",
+        "AArch64",
+        "RISC-V"
+      ],
+      "answer": 0,
+      "explanation": "x86_64 is the 64-bit extension of x86, first introduced by AMD."
+    },
+    {
+      "category": "x86_64 / AArch64",
+      "question": "What is AArch64?",
+      "options": [
+        "A GPU instruction set",
+        "A 32-bit ARM mode",
+        "The 64-bit execution state of the ARMv8 architecture",
+        "An Intel extension"
+      ],
+      "answer": 2,
+      "explanation": "AArch64 was introduced with ARMv8-A."
+    },
+    {
+      "category": "x86_64 / AArch64",
+      "question": "Which Docker platform string targets 64-bit ARM?",
+      "options": [
+        "linux/amd64",
+        "linux/arm64",
+        "linux/arm/v7",
+        "linux/386"
+      ],
+      "answer": 1,
+      "explanation": "linux/arm64 targets AArch64."
+    },
+    {
+      "category": "x86_64 / AArch64",
+      "question": "What is a multi-architecture (multi-arch) container image?",
+      "options": [
+        "One image tag that resolves to the right build for each platform",
+        "An image with several kernels inside",
+        "An image that runs through emulation only",
+        "An image that needs a GPU"
+      ],
+      "answer": 0,
+      "explanation": "A manifest list maps one tag to per-architecture images."
+    },
+    {
+      "category": "x86_64 / AArch64",
+      "question": "What happens when you run a foreign-architecture container through emulation such as QEMU?",
+      "options": [
+        "It automatically recompiles to native code",
+        "It runs at native speed",
+        "It is always refused by the kernel",
+        "It can work but is typically much slower"
+      ],
+      "answer": 3,
+      "explanation": "Emulation translates instructions at runtime, which costs performance."
+    },
+    {
+      "category": "Scaling policies",
+      "question": "What is horizontal scaling?",
+      "options": [
+        "Upgrading the CPU of a node",
+        "Adding or removing instances of a workload",
+        "Compressing the container image",
+        "Adding RAM to one machine"
+      ],
+      "answer": 1,
+      "explanation": "Horizontal scaling changes the number of replicas. Vertical scaling changes resources of one instance."
+    },
+    {
+      "category": "Scaling policies",
+      "question": "What does the Kubernetes Horizontal Pod Autoscaler do?",
+      "options": [
+        "Adjusts the number of pod replicas based on observed metrics",
+        "Upgrades the cluster version",
+        "Resizes node disks",
+        "Rotates TLS certificates"
+      ],
+      "answer": 0,
+      "explanation": "The HPA scales replicas, commonly on CPU utilization."
+    },
+    {
+      "category": "Scaling policies",
+      "question": "Which properties does a TOSCA scaling policy typically define?",
+      "options": [
+        "cpu_arch, ram, os",
+        "min_instances, max_instances, default_instances",
+        "image, port, env",
+        "taint, label, selector"
+      ],
+      "answer": 1,
+      "explanation": "tosca.policies.Scaling carries minimum, maximum and default instance counts."
+    },
+    {
+      "category": "Scaling policies",
+      "question": "Why is a scaling policy with default instances equal to max instances not useful?",
+      "options": [
+        "It forbids scaling in",
+        "It deletes the workload",
+        "It doubles the memory",
+        "There is no headroom left to scale out"
+      ],
+      "answer": 3,
+      "explanation": "If the default already equals the maximum, the system cannot grow."
+    },
+    {
+      "category": "Scaling policies",
+      "question": "What is the goal of a stabilization (cooldown) window in autoscaling?",
+      "options": [
+        "To reset the cluster",
+        "To encrypt metrics",
+        "To avoid flapping between scale-out and scale-in",
+        "To speed up scheduling"
+      ],
+      "answer": 2,
+      "explanation": "It prevents rapid oscillation when the load fluctuates."
+    }
+  ]
+}

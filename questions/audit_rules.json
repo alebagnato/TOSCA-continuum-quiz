@@ -1,0 +1,379 @@
+{
+  "title": "TOSCA Audit Rules Quiz",
+  "questions": [
+    {
+      "question": "Which situation does rule ARCH-001 catch?",
+      "options": [
+        "RAM 1-2 GiB on a K3s agent, marginal headroom",
+        "K3s cluster with no agent nodes",
+        "ARMv7 node, no 64-bit container support",
+        "Liqo federation enabled on a partial cluster set"
+      ],
+      "answer": 2,
+      "explanation": "ARCH-001 (CRITICAL): ARMv7 node, no 64-bit container support."
+    },
+    {
+      "question": "Which situation does rule ARCH-002 catch?",
+      "options": [
+        "ARMv7 node in K3s without a taint",
+        "Mixed 32/64-bit in the same K3s cluster",
+        "K3s cluster with no server node",
+        "CPU frequency below 1 GHz"
+      ],
+      "answer": 0,
+      "explanation": "ARCH-002 (CRITICAL): ARMv7 node in K3s without a taint."
+    },
+    {
+      "question": "Which situation does rule ARCH-003 catch?",
+      "options": [
+        "x86_64 in bare-metal cluster, no orchestration",
+        "Mixed 32/64-bit in the same K3s cluster",
+        "Only one node of a given architecture",
+        "ARM32 node declared as a K3s server"
+      ],
+      "answer": 1,
+      "explanation": "ARCH-003 (WARNING): Mixed 32/64-bit in the same K3s cluster."
+    },
+    {
+      "question": "Which situation does rule ARCH-004 catch?",
+      "options": [
+        "x86_64 in bare-metal cluster, no orchestration",
+        "ARMv7 node in K3s without a taint",
+        "RAM below 1 GiB, high OOM risk",
+        "CPU frequency below 1 GHz"
+      ],
+      "answer": 0,
+      "explanation": "ARCH-004 (INFO): x86_64 in bare-metal cluster, no orchestration."
+    },
+    {
+      "question": "Which situation does rule MEM-001 catch?",
+      "options": [
+        "ARM32 node declared as a K3s server",
+        "K3s cluster with no agent nodes",
+        "RAM below 1 GiB, high OOM risk",
+        "CPU frequency below 1 GHz"
+      ],
+      "answer": 2,
+      "explanation": "MEM-001 (CRITICAL): RAM below 1 GiB, high OOM risk."
+    },
+    {
+      "question": "Which situation does rule MEM-002 catch?",
+      "options": [
+        "RAM below 1 GiB, high OOM risk",
+        "Cluster with no orchestrator defined",
+        "Single-core node, limited parallelism",
+        "RAM 1-2 GiB on a K3s agent, marginal headroom"
+      ],
+      "answer": 3,
+      "explanation": "MEM-002 (WARNING): RAM 1-2 GiB on a K3s agent, marginal headroom."
+    },
+    {
+      "question": "Which situation does rule MEM-003 catch?",
+      "options": [
+        "Server/agent RAM imbalance above 100x",
+        "Single-core node, limited parallelism",
+        "CPU frequency below 1 GHz",
+        "Cluster with no orchestrator defined"
+      ],
+      "answer": 0,
+      "explanation": "MEM-003 (WARNING): Server/agent RAM imbalance above 100x."
+    },
+    {
+      "question": "Which situation does rule ACCEL-001 catch?",
+      "options": [
+        "x86_64 in bare-metal cluster, no orchestration",
+        "No NPU found in the continuum",
+        "Single-core node, limited parallelism",
+        "K3s cluster with no server node"
+      ],
+      "answer": 1,
+      "explanation": "ACCEL-001 (INFO): No NPU found in the continuum."
+    },
+    {
+      "question": "Which situation does rule ACCEL-002 catch?",
+      "options": [
+        "ARM32 node declared as a K3s server",
+        "Scaling policy: default equals max instances",
+        "Server/agent RAM imbalance above 100x",
+        "Unique FPGA fabric(s), bitstreams not portable"
+      ],
+      "answer": 3,
+      "explanation": "ACCEL-002 (INFO): Unique FPGA fabric(s), bitstreams not portable."
+    },
+    {
+      "question": "Which situation does rule ACCEL-003 catch?",
+      "options": [
+        "Cluster with a single compute node",
+        "Accelerator node RAM below 2 GiB, PS/PL contention",
+        "CPU frequency below 1 GHz",
+        "K3s cluster with no server node"
+      ],
+      "answer": 1,
+      "explanation": "ACCEL-003 (WARNING): Accelerator node RAM below 2 GiB, PS/PL contention."
+    },
+    {
+      "question": "Which situation does rule ORCH-001 catch?",
+      "options": [
+        "No NPU found in the continuum",
+        "Accelerator node RAM below 2 GiB, PS/PL contention",
+        "Mixed 32/64-bit in the same K3s cluster",
+        "Cluster with no orchestrator defined"
+      ],
+      "answer": 3,
+      "explanation": "ORCH-001 (INFO): Cluster with no orchestrator defined."
+    },
+    {
+      "question": "Which situation does rule ORCH-002 catch?",
+      "options": [
+        "x86_64 in bare-metal cluster, no orchestration",
+        "Mixed 32/64-bit in the same K3s cluster",
+        "Accelerator node RAM below 2 GiB, PS/PL contention",
+        "Liqo federation enabled on a partial cluster set"
+      ],
+      "answer": 3,
+      "explanation": "ORCH-002 (INFO): Liqo federation enabled on a partial cluster set."
+    },
+    {
+      "question": "Which situation does rule ORCH-003 catch?",
+      "options": [
+        "Scaling policy: default equals max instances",
+        "K3s cluster with no server node",
+        "Only one node of a given architecture",
+        "RAM below 1 GiB, high OOM risk"
+      ],
+      "answer": 1,
+      "explanation": "ORCH-003 (CRITICAL): K3s cluster with no server node."
+    },
+    {
+      "question": "Which situation does rule ORCH-004 catch?",
+      "options": [
+        "Single-core node, limited parallelism",
+        "CPU frequency below 1 GHz",
+        "K3s cluster with no agent nodes",
+        "Cluster with no orchestrator defined"
+      ],
+      "answer": 2,
+      "explanation": "ORCH-004 (WARNING): K3s cluster with no agent nodes."
+    },
+    {
+      "question": "Which situation does rule REDUND-001 catch?",
+      "options": [
+        "Cluster with a single compute node",
+        "Scaling policy: default equals max instances",
+        "Only one node of a given architecture",
+        "ARM32 node declared as a K3s server"
+      ],
+      "answer": 2,
+      "explanation": "REDUND-001 (INFO): Only one node of a given architecture."
+    },
+    {
+      "question": "Which situation does rule REDUND-002 catch?",
+      "options": [
+        "Scaling policy: default equals max instances",
+        "Mixed 32/64-bit in the same K3s cluster",
+        "Cluster with a single compute node",
+        "ARMv7 node in K3s without a taint"
+      ],
+      "answer": 2,
+      "explanation": "REDUND-002 (WARNING): Cluster with a single compute node."
+    },
+    {
+      "question": "Which situation does rule SCALE-001 catch?",
+      "options": [
+        "Scaling policy: default equals max instances",
+        "Liqo federation enabled on a partial cluster set",
+        "K3s cluster with no server node",
+        "Accelerator node RAM below 2 GiB, PS/PL contention"
+      ],
+      "answer": 0,
+      "explanation": "SCALE-001 (INFO): Scaling policy: default equals max instances."
+    },
+    {
+      "question": "Which situation does rule SCALE-002 catch?",
+      "options": [
+        "Cluster with a single compute node",
+        "x86_64 in bare-metal cluster, no orchestration",
+        "Input constraint range too narrow to scale",
+        "RAM 1-2 GiB on a K3s agent, marginal headroom"
+      ],
+      "answer": 2,
+      "explanation": "SCALE-002 (INFO): Input constraint range too narrow to scale."
+    },
+    {
+      "question": "Which situation does rule CPU-001 catch?",
+      "options": [
+        "K3s cluster with no server node",
+        "RAM below 1 GiB, high OOM risk",
+        "No NPU found in the continuum",
+        "Single-core node, limited parallelism"
+      ],
+      "answer": 3,
+      "explanation": "CPU-001 (WARNING): Single-core node, limited parallelism."
+    },
+    {
+      "question": "Which situation does rule CPU-002 catch?",
+      "options": [
+        "CPU frequency below 1 GHz",
+        "Only one node of a given architecture",
+        "RAM 1-2 GiB on a K3s agent, marginal headroom",
+        "K3s cluster with no server node"
+      ],
+      "answer": 0,
+      "explanation": "CPU-002 (INFO): CPU frequency below 1 GHz."
+    },
+    {
+      "question": "Which situation does rule COMPAT-001 catch?",
+      "options": [
+        "Input constraint range too narrow to scale",
+        "Unique FPGA fabric(s), bitstreams not portable",
+        "ARM32 node declared as a K3s server",
+        "K3s cluster with no agent nodes"
+      ],
+      "answer": 2,
+      "explanation": "COMPAT-001 (CRITICAL): ARM32 node declared as a K3s server."
+    },
+    {
+      "question": "What is the severity of ARCH-001 (ARMv7 node, no 64-bit container support)?",
+      "options": [
+        "CRITICAL",
+        "INFO",
+        "WARNING",
+        "ERROR"
+      ],
+      "answer": 0,
+      "explanation": "ARCH-001 is CRITICAL."
+    },
+    {
+      "question": "What is the severity of ACCEL-001 (No NPU found in the continuum)?",
+      "options": [
+        "CRITICAL",
+        "ERROR",
+        "WARNING",
+        "INFO"
+      ],
+      "answer": 3,
+      "explanation": "ACCEL-001 is INFO."
+    },
+    {
+      "question": "What is the severity of ORCH-003 (K3s cluster with no server node)?",
+      "options": [
+        "INFO",
+        "WARNING",
+        "CRITICAL",
+        "ERROR"
+      ],
+      "answer": 2,
+      "explanation": "ORCH-003 is CRITICAL."
+    },
+    {
+      "question": "What is the severity of REDUND-002 (Cluster with a single compute node)?",
+      "options": [
+        "WARNING",
+        "CRITICAL",
+        "INFO",
+        "ERROR"
+      ],
+      "answer": 0,
+      "explanation": "REDUND-002 is WARNING."
+    },
+    {
+      "question": "What is the severity of CPU-002 (CPU frequency below 1 GHz)?",
+      "options": [
+        "INFO",
+        "CRITICAL",
+        "ERROR",
+        "WARNING"
+      ],
+      "answer": 0,
+      "explanation": "CPU-002 is INFO."
+    },
+    {
+      "question": "What is the severity of COMPAT-001 (ARM32 node declared as a K3s server)?",
+      "options": [
+        "INFO",
+        "WARNING",
+        "CRITICAL",
+        "ERROR"
+      ],
+      "answer": 2,
+      "explanation": "COMPAT-001 is CRITICAL."
+    },
+    {
+      "question": "How many checks does the auditor run?",
+      "options": [
+        "21",
+        "35",
+        "12",
+        "8"
+      ],
+      "answer": 0,
+      "explanation": "21 checks across 8 categories."
+    },
+    {
+      "question": "How many categories do the checks belong to?",
+      "options": [
+        "5",
+        "8",
+        "21",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "ARCH, MEM, ACCEL, ORCH, REDUND, SCALE, CPU, COMPAT."
+    },
+    {
+      "question": "What exit code does the auditor return when a CRITICAL finding is present?",
+      "options": [
+        "2",
+        "255",
+        "1",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "Exit code 1 lets it act as a merge-blocking gate in CI/CD."
+    },
+    {
+      "question": "Which output formats does the auditor produce?",
+      "options": [
+        "YAML, Markdown, SVG",
+        "XML, CSV, PDF",
+        "Only JSON",
+        "Text, HTML, JSON"
+      ],
+      "answer": 3,
+      "explanation": "Text for terminals, HTML for review, JSON for CI/CD."
+    },
+    {
+      "question": "Which Tier does an ARMv7 board belong to?",
+      "options": [
+        "Tier 1 (64-bit, server-class)",
+        "No tier",
+        "Tier 3 (accelerator-attached)",
+        "Tier 2 (32-bit, embedded-class)"
+      ],
+      "answer": 3,
+      "explanation": "Tier 1 is x86_64/AArch64, Tier 2 is ARMv7, Tier 3 is FPGA/NPU."
+    },
+    {
+      "question": "Which standard describes the topologies being audited?",
+      "options": [
+        "Helm",
+        "TOSCA",
+        "Docker Compose",
+        "Terraform HCL"
+      ],
+      "answer": 1,
+      "explanation": "TOSCA, maintained by OASIS, is vendor-neutral."
+    },
+    {
+      "question": "What was the Grid'5000 Toulouse audit result?",
+      "options": [
+        "0 critical, 2 warnings, 5 info",
+        "1 critical, 0 warnings, 0 info",
+        "7 critical, 6 warnings, 6 info",
+        "0 critical, 0 warnings, 0 info"
+      ],
+      "answer": 0,
+      "explanation": "Audit passed, exit code 0."
+    }
+  ]
+}

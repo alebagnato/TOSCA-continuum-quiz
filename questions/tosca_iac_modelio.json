@@ -1,0 +1,305 @@
+{
+  "title": "TOSCA, IaC and Modelio Quiz",
+  "questions": [
+    {
+      "category": "TOSCA",
+      "question": "What does TOSCA stand for?",
+      "options": [
+        "Template of Standard Cloud Applications",
+        "Technical Open Standard for Container Automation",
+        "Tool for Orchestrating Scalable Cloud Architectures",
+        "Topology and Orchestration Specification for Cloud Applications"
+      ],
+      "answer": 3,
+      "explanation": "TOSCA is an open standard for describing application topologies and their orchestration."
+    },
+    {
+      "category": "TOSCA",
+      "question": "Which organization maintains the TOSCA standard?",
+      "options": [
+        "CNCF",
+        "IETF",
+        "OASIS",
+        "W3C"
+      ],
+      "answer": 2,
+      "explanation": "TOSCA is an OASIS standard."
+    },
+    {
+      "category": "TOSCA",
+      "question": "Which kind of model sits at the core of TOSCA?",
+      "options": [
+        "A binary firmware image",
+        "A relational database schema",
+        "A graph of nodes and relationships",
+        "A flat list of shell commands"
+      ],
+      "answer": 2,
+      "explanation": "A topology is a graph: node templates connected by relationship templates."
+    },
+    {
+      "category": "TOSCA",
+      "question": "How can TOSCA be extended to describe hardware-specific properties?",
+      "options": [
+        "It cannot be extended",
+        "Only through vendor plugins",
+        "With custom node types, data types and policies",
+        "By editing the standard itself"
+      ],
+      "answer": 2,
+      "explanation": "Custom types are what let a topology carry CPU architecture, RAM or accelerator type."
+    },
+    {
+      "category": "TOSCA",
+      "question": "Why does vendor neutrality matter for a TOSCA description?",
+      "options": [
+        "It makes deployments faster",
+        "It removes the need for orchestrators",
+        "It encrypts the topology",
+        "It avoids lock-in to one provider's proprietary format"
+      ],
+      "answer": 3,
+      "explanation": "A neutral format stays portable, inspectable and queryable independently of any vendor tool."
+    },
+    {
+      "category": "TOSCA",
+      "question": "Which version string appears at the top of the Grid'5000 Toulouse topology file?",
+      "options": [
+        "tosca_simple_yaml_1_3",
+        "tosca_xml_2_0",
+        "kubernetes_v1",
+        "terraform_0_12"
+      ],
+      "answer": 0,
+      "explanation": "The TOSCA Simple Profile in YAML, version 1.3."
+    },
+    {
+      "category": "TOSCA",
+      "question": "In a TOSCA file, what does a typed property such as cpu_arch make possible?",
+      "options": [
+        "Removing the need for documentation",
+        "Machine-readable questions about the infrastructure",
+        "Automatic hardware upgrades",
+        "Faster container startup"
+      ],
+      "answer": 1,
+      "explanation": "Typed, structured data can be queried and audited automatically."
+    },
+    {
+      "category": "Classic IaC",
+      "question": "What is Terraform primarily used for?",
+      "options": [
+        "Compiling firmware",
+        "Training neural networks",
+        "Monitoring networks",
+        "Provisioning infrastructure declaratively"
+      ],
+      "answer": 3,
+      "explanation": "Terraform turns a declared plan into running infrastructure."
+    },
+    {
+      "category": "Classic IaC",
+      "question": "Which language is Terraform configuration written in?",
+      "options": [
+        "XQuery",
+        "Prolog",
+        "HCL",
+        "Verilog"
+      ],
+      "answer": 2,
+      "explanation": "HashiCorp Configuration Language."
+    },
+    {
+      "category": "Classic IaC",
+      "question": "What is Ansible mainly known for?",
+      "options": [
+        "Agentless configuration management with YAML playbooks",
+        "Distributed databases",
+        "Hardware synthesis",
+        "Container image scanning"
+      ],
+      "answer": 0,
+      "explanation": "Ansible typically connects over SSH and needs no agent on the target."
+    },
+    {
+      "category": "Classic IaC",
+      "question": "What is Helm?",
+      "options": [
+        "A TOSCA editor",
+        "A CPU benchmark",
+        "A package manager for Kubernetes applications",
+        "A hypervisor"
+      ],
+      "answer": 2,
+      "explanation": "Helm packages Kubernetes manifests as charts."
+    },
+    {
+      "category": "Classic IaC",
+      "question": "Why do classic IaC tools fall short for heterogeneous continuums?",
+      "options": [
+        "They cannot create virtual machines",
+        "They have no native concept of CPU architecture or accelerator hardware",
+        "They only run on ARM",
+        "They forbid versioning"
+      ],
+      "answer": 1,
+      "explanation": "Heterogeneity is not a first-class, typed property in those tools."
+    },
+    {
+      "category": "Classic IaC",
+      "question": "How do TOSCA-based audits relate to Terraform and Ansible?",
+      "options": [
+        "They are incompatible with them",
+        "They replace them entirely",
+        "They only work after deployment",
+        "They complement them: provisioning tools build, the audit asks if the architecture is sound"
+      ],
+      "answer": 3,
+      "explanation": "Different jobs: provisioning versus architectural governance."
+    },
+    {
+      "category": "Classic IaC",
+      "question": "Which Helm assumption is questionable at the edge?",
+      "options": [
+        "That a network exists",
+        "That containers exist",
+        "That the cluster underneath is homogeneous",
+        "That YAML exists"
+      ],
+      "answer": 2,
+      "explanation": "Edge and fog nodes rarely fit a homogeneous-cluster assumption."
+    },
+    {
+      "category": "Modelio TOSCA Designer",
+      "question": "What is Modelio?",
+      "options": [
+        "A container registry",
+        "A cloud provider",
+        "An open-source modeling workbench",
+        "A hardware simulator"
+      ],
+      "answer": 2,
+      "explanation": "Modelio supports UML and other modeling languages."
+    },
+    {
+      "category": "Modelio TOSCA Designer",
+      "question": "What does the TOSCA Designer module add to Modelio?",
+      "options": [
+        "A new CPU architecture",
+        "A graphical environment to model cloud-fog-edge topologies",
+        "A Kubernetes distribution",
+        "A firewall"
+      ],
+      "answer": 1,
+      "explanation": "It integrates TOSCA modeling with UML in Modelio."
+    },
+    {
+      "category": "Modelio TOSCA Designer",
+      "question": "What does the audit action in the TOSCA Designer context menu produce?",
+      "options": [
+        "An HTML report of findings",
+        "A firmware update",
+        "A VM snapshot",
+        "A Docker image"
+      ],
+      "answer": 0,
+      "explanation": "The audit checks CPU, memory, accelerators, orchestration and redundancy, then opens an HTML report."
+    },
+    {
+      "category": "Modelio TOSCA Designer",
+      "question": "Which hardware properties become first-class on the diagram?",
+      "options": [
+        "Only the IP address",
+        "CPU ISA, RAM, accelerator type, node role and OS platform",
+        "Only the price",
+        "Only the node name"
+      ],
+      "answer": 1,
+      "explanation": "They are drawn on the diagram, not buried in YAML."
+    },
+    {
+      "category": "Modelio TOSCA Designer",
+      "question": "Why is an open-source designer valuable for audits?",
+      "options": [
+        "It needs no topology",
+        "It runs without a computer",
+        "Anyone can inspect, extend and audit how it works",
+        "It is always faster than commercial tools"
+      ],
+      "answer": 2,
+      "explanation": "No black box."
+    },
+    {
+      "category": "Governance",
+      "question": "What does it mean that the audit is static?",
+      "options": [
+        "It analyzes the topology without deploying any workload",
+        "It requires physical access to nodes",
+        "It only runs once a year",
+        "It cannot detect memory issues"
+      ],
+      "answer": 0,
+      "explanation": "The analysis works on the model, before deployment."
+    },
+    {
+      "category": "Governance",
+      "question": "What is the advantage of finding a problem before deployment rather than after an incident?",
+      "options": [
+        "It is cheaper and safer to fix",
+        "It makes hardware faster",
+        "It removes the need for testing",
+        "It avoids writing a topology"
+      ],
+      "answer": 0,
+      "explanation": "Catching risks early is the idea behind moving checks upstream."
+    },
+    {
+      "category": "Governance",
+      "question": "Which three ingredients make a governance approach open, as presented in the talk?",
+      "options": [
+        "Only a public website",
+        "Open standard, open tool, explainable rules",
+        "A vendor scanner, a proprietary format, a licence key",
+        "Cloud hosting, paid support, closed rules"
+      ],
+      "answer": 1,
+      "explanation": "TOSCA, Modelio TOSCA Designer and named, readable rules."
+    },
+    {
+      "category": "Governance",
+      "question": "Which scheduler drives workloads on Grid'5000, according to the audit notes?",
+      "options": [
+        "Slurm",
+        "Kubernetes",
+        "OAR",
+        "Nomad"
+      ],
+      "answer": 2,
+      "explanation": "The ORCH-001 finding is a reminder that scheduling there is OAR-driven, not Kubernetes-driven."
+    },
+    {
+      "category": "Governance",
+      "question": "What does Liqo provide?",
+      "options": [
+        "FPGA synthesis",
+        "Disk encryption",
+        "A CPU emulator",
+        "Multi-cluster federation for Kubernetes"
+      ],
+      "answer": 3,
+      "explanation": "Liqo lets Kubernetes clusters share resources."
+    },
+    {
+      "category": "Governance",
+      "question": "What does digital sovereignty mean beyond where servers sit?",
+      "options": [
+        "Avoiding documentation",
+        "Using only one cloud provider",
+        "Hosting everything in a single rack",
+        "Being able to understand and audit your own infrastructure without asking permission"
+      ],
+      "answer": 3,
+      "explanation": "It is about independent verification."
+    }
+  ]
+}
