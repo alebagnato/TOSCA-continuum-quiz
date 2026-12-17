@@ -1,0 +1,245 @@
+{
+  "title": "Tier 3: Accelerator-Attached Quiz",
+  "questions": [
+    {
+      "category": "Basics",
+      "question": "Which hardware belongs to Tier 3?",
+      "options": [
+        "FPGAs and NPUs",
+        "ARMv7 boards",
+        "Cloud VMs",
+        "x86_64 servers"
+      ],
+      "answer": 0,
+      "explanation": "Accelerator-attached silicon."
+    },
+    {
+      "category": "Basics",
+      "question": "How does a Tier 3 device appear in the topology?",
+      "options": [
+        "As a standalone cluster",
+        "It is not modeled",
+        "As an orchestrator",
+        "As a sub-node of a Tier 1 or Tier 2 host"
+      ],
+      "answer": 3,
+      "explanation": "It has no operating system of its own."
+    },
+    {
+      "category": "Basics",
+      "question": "Why can Tier 3 devices not simply run a container?",
+      "options": [
+        "They are too slow",
+        "They are encrypted",
+        "They have no operating system of their own",
+        "They have no power"
+      ],
+      "answer": 2,
+      "explanation": "The host runs the software that drives them."
+    },
+    {
+      "category": "FPGA",
+      "question": "What does FPGA stand for?",
+      "options": [
+        "Fast Parallel Graphics Adapter",
+        "Flexible Peripheral Gateway Architecture",
+        "Fixed Processing Gate Array",
+        "Field-Programmable Gate Array"
+      ],
+      "answer": 3,
+      "explanation": "Reconfigurable logic."
+    },
+    {
+      "category": "FPGA",
+      "question": "What is loaded to configure an FPGA with a hardware design?",
+      "options": [
+        "A kernel",
+        "A Helm chart",
+        "A container image",
+        "A bitstream"
+      ],
+      "answer": 3,
+      "explanation": "The bitstream defines the logic."
+    },
+    {
+      "category": "FPGA",
+      "question": "Why are bitstreams generally not portable across boards?",
+      "options": [
+        "They need an x86_64 host",
+        "They are always encrypted",
+        "They need a GPU",
+        "They target a specific FPGA device and fabric"
+      ],
+      "answer": 3,
+      "explanation": "A bitstream for one device generally cannot load on another."
+    },
+    {
+      "category": "FPGA",
+      "question": "On a Xilinx Zynq SoC, what do PS and PL stand for?",
+      "options": [
+        "Parallel Stack and Pipeline Loop",
+        "Power Supply and Packet Layer",
+        "Primary Storage and Persistent Log",
+        "Processing System and Programmable Logic"
+      ],
+      "answer": 3,
+      "explanation": "ARM cores on one side, FPGA fabric on the other."
+    },
+    {
+      "category": "FPGA",
+      "question": "What does high-level synthesis (HLS) do?",
+      "options": [
+        "Encrypts bitstreams",
+        "Turns C/C++ style code into hardware description for an FPGA",
+        "Schedules pods",
+        "Compresses container images"
+      ],
+      "answer": 1,
+      "explanation": "It lets software developers target FPGA fabric."
+    },
+    {
+      "category": "FPGA",
+      "question": "Which FPGA part is on the Pynq-Z1, Zedboard and pynq boards?",
+      "options": [
+        "XCZU9EG",
+        "XC7Z020",
+        "XCVU9P",
+        "XCZU5EV"
+      ],
+      "answer": 1,
+      "explanation": "Zynq-7000 family."
+    },
+    {
+      "category": "FPGA",
+      "question": "Which FPGA part is on the ZCU102 board?",
+      "options": [
+        "XCZU5EV",
+        "XCZU9EG",
+        "XC7Z020",
+        "XC7A35T"
+      ],
+      "answer": 1,
+      "explanation": "Zynq UltraScale+ MPSoC."
+    },
+    {
+      "category": "FPGA",
+      "question": "Which FPGA part is on the KV260 board?",
+      "options": [
+        "XC7Z010",
+        "XC7Z020",
+        "XCZU9EG",
+        "XCZU5EV"
+      ],
+      "answer": 3,
+      "explanation": "Zynq UltraScale+ MPSoC."
+    },
+    {
+      "category": "NPU",
+      "question": "What does NPU stand for?",
+      "options": [
+        "Neural Processing Unit",
+        "Numeric Parallel Unit",
+        "Network Packet Unit",
+        "Node Power Utility"
+      ],
+      "answer": 0,
+      "explanation": "Dedicated silicon for neural network inference."
+    },
+    {
+      "category": "NPU",
+      "question": "What does TOPS measure?",
+      "options": [
+        "Thread occupancy per stack",
+        "Total output per slot",
+        "Tera operations per second",
+        "Tasks per socket"
+      ],
+      "answer": 2,
+      "explanation": "A throughput metric."
+    },
+    {
+      "category": "NPU",
+      "question": "What is the NPU rating on the i.MX 8M Plus board of the original testbed?",
+      "options": [
+        "2.3 TOPS",
+        "23 TOPS",
+        "0.23 TOPS",
+        "230 TOPS"
+      ],
+      "answer": 0,
+      "explanation": "It was the only NPU in the continuum."
+    },
+    {
+      "category": "NPU",
+      "question": "What is the difference between an FPGA and an NPU?",
+      "options": [
+        "An NPU is reconfigurable, an FPGA is not",
+        "An NPU is a type of CPU cache",
+        "They are the same",
+        "An FPGA is reconfigurable logic, an NPU is fixed-function silicon for neural networks"
+      ],
+      "answer": 3,
+      "explanation": "Flexibility versus efficiency on a narrow task."
+    },
+    {
+      "category": "Audit rules",
+      "question": "Which INFO rule fires when no NPU exists in the continuum?",
+      "options": [
+        "ACCEL-001",
+        "ACCEL-002",
+        "ORCH-001",
+        "ACCEL-003"
+      ],
+      "answer": 0,
+      "explanation": "Inference must then run on CPU or FPGA."
+    },
+    {
+      "category": "Audit rules",
+      "question": "Which INFO rule flags unique FPGA fabrics, so bitstreams are not portable?",
+      "options": [
+        "ACCEL-003",
+        "ACCEL-001",
+        "SCALE-002",
+        "ACCEL-002"
+      ],
+      "answer": 3,
+      "explanation": "One board per fabric means no bitstream reuse."
+    },
+    {
+      "category": "Audit rules",
+      "question": "Which WARNING rule flags an accelerator host with less than 2 GiB of RAM?",
+      "options": [
+        "CPU-001",
+        "ACCEL-001",
+        "ACCEL-003",
+        "MEM-001"
+      ],
+      "answer": 2,
+      "explanation": "PS/PL contention on small boards."
+    },
+    {
+      "category": "Audit rules",
+      "question": "What is the risk of a single NPU in the whole continuum?",
+      "options": [
+        "It overheats the cluster",
+        "It disables FPGAs",
+        "It blocks scheduling",
+        "It is a single point of failure for inference"
+      ],
+      "answer": 3,
+      "explanation": "No failover for pipelines depending on it."
+    },
+    {
+      "category": "Audit rules",
+      "question": "What does the ACCEL-001 suggestion recommend?",
+      "options": [
+        "Consider adding an NPU-capable board if inference latency is a requirement",
+        "Upgrade to x86_64 only",
+        "Remove all FPGAs",
+        "Disable the audit"
+      ],
+      "answer": 0,
+      "explanation": "As shown in the Modelio audit report."
+    }
+  ]
+}

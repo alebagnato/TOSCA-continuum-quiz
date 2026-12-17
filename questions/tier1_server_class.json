@@ -1,0 +1,233 @@
+{
+  "title": "Tier 1: 64-bit Server-Class Quiz",
+  "questions": [
+    {
+      "category": "Basics",
+      "question": "Which architectures belong to Tier 1?",
+      "options": [
+        "FPGA and NPU",
+        "ARMv7 and AArch64",
+        "x86_64 and AArch64",
+        "x86_64 and ARMv7"
+      ],
+      "answer": 2,
+      "explanation": "Tier 1 is the 64-bit, server-class tier."
+    },
+    {
+      "category": "Basics",
+      "question": "What does uname -m print on a 64-bit ARM Linux machine?",
+      "options": [
+        "aarch64",
+        "armv7l",
+        "x86_64",
+        "arm64e"
+      ],
+      "answer": 0,
+      "explanation": "aarch64 is the 64-bit ARM execution state."
+    },
+    {
+      "category": "Basics",
+      "question": "What does uname -m print on a 64-bit Intel or AMD Linux machine?",
+      "options": [
+        "x86_64",
+        "i686",
+        "aarch64",
+        "amd32"
+      ],
+      "answer": 0,
+      "explanation": "x86_64, also called AMD64."
+    },
+    {
+      "category": "Basics",
+      "question": "Which Docker platform strings target Tier 1?",
+      "options": [
+        "linux/arm/v7 and linux/386",
+        "linux/amd64 and linux/arm64",
+        "linux/riscv64 and linux/s390x",
+        "linux/arm/v6 and linux/mips"
+      ],
+      "answer": 1,
+      "explanation": "amd64 is x86_64, arm64 is AArch64."
+    },
+    {
+      "category": "Basics",
+      "question": "What is the main practical advantage of a 64-bit node over a 32-bit one regarding memory?",
+      "options": [
+        "It needs no RAM",
+        "It can address far more than 4 GiB of RAM",
+        "It never swaps",
+        "It has no kernel"
+      ],
+      "answer": 1,
+      "explanation": "A 32-bit address space tops out at 4 GiB."
+    },
+    {
+      "category": "Basics",
+      "question": "Why is Tier 1 described as running almost anything?",
+      "options": [
+        "It runs every FPGA bitstream",
+        "It has no software limits whatsoever",
+        "It needs no operating system",
+        "Full container and Kubernetes support, plenty of address space"
+      ],
+      "answer": 3,
+      "explanation": "It is the comfortable, mainstream tier."
+    },
+    {
+      "category": "K3s on Tier 1",
+      "question": "Which node role is a Tier 1 node typically suited for in a K3s cluster?",
+      "options": [
+        "Agent only",
+        "Server (control plane), as well as agent",
+        "Neither",
+        "Accelerator only"
+      ],
+      "answer": 1,
+      "explanation": "Tier 1 nodes have the resources and software support for the control plane."
+    },
+    {
+      "category": "K3s on Tier 1",
+      "question": "What must you provide to run a workload on both x86_64 and AArch64 nodes?",
+      "options": [
+        "A multi-architecture image or one image per architecture",
+        "Nothing, binaries are portable",
+        "A 32-bit fallback",
+        "A GPU"
+      ],
+      "answer": 0,
+      "explanation": "Images are architecture-specific. A manifest list maps one tag to per-platform builds."
+    },
+    {
+      "category": "K3s on Tier 1",
+      "question": "What happens if an x86_64 image is scheduled on an AArch64 node without emulation?",
+      "options": [
+        "It is translated automatically with no cost",
+        "It switches the node to x86_64",
+        "It fails to run (exec format error)",
+        "It runs twice as fast"
+      ],
+      "answer": 2,
+      "explanation": "The binary format does not match the CPU."
+    },
+    {
+      "category": "K3s on Tier 1",
+      "question": "Which mechanism steers a pod to nodes of a given architecture in Kubernetes?",
+      "options": [
+        "A Helm chart name",
+        "A Docker tag only",
+        "A nodeSelector or affinity on the kubernetes.io/arch label",
+        "The pod name"
+      ],
+      "answer": 2,
+      "explanation": "Nodes carry the kubernetes.io/arch label (amd64, arm64)."
+    },
+    {
+      "category": "Audit rules",
+      "question": "Which INFO rule notes an x86_64 node in a bare-metal cluster with no orchestration?",
+      "options": [
+        "ARCH-004",
+        "ARCH-001",
+        "MEM-001",
+        "ORCH-003"
+      ],
+      "answer": 0,
+      "explanation": "ARCH-004 is INFO."
+    },
+    {
+      "category": "Audit rules",
+      "question": "Which INFO rule notes that only one node of a given architecture exists?",
+      "options": [
+        "REDUND-002",
+        "REDUND-001",
+        "CPU-002",
+        "SCALE-001"
+      ],
+      "answer": 1,
+      "explanation": "A single node of an architecture means no cross-node failover for workloads pinned to it."
+    },
+    {
+      "category": "Audit rules",
+      "question": "Which WARNING rule fires on a server/agent RAM imbalance above 100x?",
+      "options": [
+        "ACCEL-003",
+        "MEM-003",
+        "MEM-001",
+        "MEM-002"
+      ],
+      "answer": 1,
+      "explanation": "A scheduler unaware of the gap can place pods that are OOM-killed on arrival."
+    },
+    {
+      "category": "Grid'5000",
+      "question": "Which architecture does the montcalm cluster use?",
+      "options": [
+        "ARMv7 (Cortex-A9)",
+        "x86_64 (Intel Xeon Silver 4314)",
+        "RISC-V",
+        "AArch64 (Nvidia Carmel)"
+      ],
+      "answer": 1,
+      "explanation": "montcalm: 10 Xeon nodes with 256 GiB RAM and dual 10 Gbps RDMA NICs."
+    },
+    {
+      "category": "Grid'5000",
+      "question": "Which architecture does the estats cluster use?",
+      "options": [
+        "AArch64 (Nvidia Jetson AGX Xavier)",
+        "x86_64 (Intel Xeon)",
+        "MIPS",
+        "ARMv7 (Cortex-A9)"
+      ],
+      "answer": 0,
+      "explanation": "estats: 12 Jetson AGX Xavier SoC nodes, 32 GiB RAM, Volta GPU."
+    },
+    {
+      "category": "Grid'5000",
+      "question": "What notable memory property do the estats Jetson nodes have?",
+      "options": [
+        "They have no RAM",
+        "Memory is 4 GiB",
+        "CPU and GPU share one unified memory pool",
+        "They use only SSD as memory"
+      ],
+      "answer": 2,
+      "explanation": "Unified memory between CPU and GPU."
+    },
+    {
+      "category": "Grid'5000",
+      "question": "What is the RAM per node on montcalm?",
+      "options": [
+        "0.5 GiB",
+        "32 GiB",
+        "256 GiB",
+        "8 GiB"
+      ],
+      "answer": 2,
+      "explanation": "montcalm nodes carry 256 GiB each."
+    },
+    {
+      "category": "Original testbed",
+      "question": "Which board in the original testbed pairs an AArch64 host with a 2.3 TOPS NPU?",
+      "options": [
+        "kv260",
+        "zedboard",
+        "pynq_z1",
+        "node_imx8mp"
+      ],
+      "answer": 3,
+      "explanation": "The i.MX 8M Plus board is AArch64 and carries the NPU."
+    },
+    {
+      "category": "Original testbed",
+      "question": "Which server in the original testbed runs K3s with Liqo as the server node?",
+      "options": [
+        "kv260",
+        "pynq_z1",
+        "vm_x86 (Xeon Gold 6338, 256 GiB)",
+        "zedboard"
+      ],
+      "answer": 2,
+      "explanation": "It is the CLUSTER2 server, paired with ARM agents."
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "title": "Tier 2: 32-bit Embedded-Class Quiz",
+  "questions": [
+    {
+      "category": "Basics",
+      "question": "Which architecture belongs to Tier 2?",
+      "options": [
+        "AArch64",
+        "ARMv7",
+        "RISC-V",
+        "x86_64"
+      ],
+      "answer": 1,
+      "explanation": "Tier 2 is the 32-bit, embedded-class tier."
+    },
+    {
+      "category": "Basics",
+      "question": "What does uname -m typically print on an ARMv7 Linux board?",
+      "options": [
+        "armv7l",
+        "x86_64",
+        "aarch64",
+        "i386"
+      ],
+      "answer": 0,
+      "explanation": "armv7l is 32-bit little-endian ARMv7."
+    },
+    {
+      "category": "Basics",
+      "question": "What is the maximum directly addressable memory of a 32-bit CPU?",
+      "options": [
+        "512 MiB",
+        "4 GiB",
+        "16 EiB",
+        "64 GiB"
+      ],
+      "answer": 1,
+      "explanation": "2^32 bytes."
+    },
+    {
+      "category": "Basics",
+      "question": "Which Docker platform string targets ARMv7?",
+      "options": [
+        "linux/arm64",
+        "linux/386",
+        "linux/amd64",
+        "linux/arm/v7"
+      ],
+      "answer": 3,
+      "explanation": "32-bit ARM."
+    },
+    {
+      "category": "Basics",
+      "question": "Why are Tier 2 boards common at the edge?",
+      "options": [
+        "They are cheap, low-power and widespread",
+        "They need no software",
+        "They are the fastest CPUs",
+        "They include NPUs by default"
+      ],
+      "answer": 0,
+      "explanation": "But they come with real software limits."
+    },
+    {
+      "category": "Basics",
+      "question": "What is the main software problem with Tier 2 nodes today?",
+      "options": [
+        "They only run Windows",
+        "Modern container platforms have dropped 32-bit ARM support",
+        "They cannot store data",
+        "They cannot connect to a network"
+      ],
+      "answer": 1,
+      "explanation": "This is the 32-bit surprise from the testbed."
+    },
+    {
+      "category": "Hardware",
+      "question": "Which core family do the Pynq-Z1 and Zedboard use?",
+      "options": [
+        "Nvidia Carmel",
+        "Dual Cortex-A9 (ARMv7)",
+        "Intel Xeon",
+        "Quad Cortex-A53 (AArch64)"
+      ],
+      "answer": 1,
+      "explanation": "Both are Zynq-7000 boards (XC7Z020)."
+    },
+    {
+      "category": "Hardware",
+      "question": "How much RAM do the Pynq-Z1, Zedboard and pynq boards of the original testbed have?",
+      "options": [
+        "256 GiB",
+        "8 GiB",
+        "4 GiB",
+        "0.5 GiB"
+      ],
+      "answer": 3,
+      "explanation": "512 MiB, which is barely enough to boot a container runtime."
+    },
+    {
+      "category": "Hardware",
+      "question": "How many Tier 2 boards were in the original testbed?",
+      "options": [
+        "5",
+        "3",
+        "1",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "pynq_z1, zedboard and pynq."
+    },
+    {
+      "category": "Audit rules",
+      "question": "Which CRITICAL rule flags an ARMv7 node with no 64-bit container support?",
+      "options": [
+        "ARCH-001",
+        "ARCH-003",
+        "SCALE-001",
+        "MEM-002"
+      ],
+      "answer": 0,
+      "explanation": "ARCH-001 is CRITICAL."
+    },
+    {
+      "category": "Audit rules",
+      "question": "Which CRITICAL rule flags an ARMv7 node in K3s without a taint?",
+      "options": [
+        "ARCH-004",
+        "CPU-002",
+        "ARCH-002",
+        "ORCH-004"
+      ],
+      "answer": 2,
+      "explanation": "A taint keeps incompatible pods away from the node."
+    },
+    {
+      "category": "Audit rules",
+      "question": "Which CRITICAL rule flags an ARM32 node declared as a K3s server?",
+      "options": [
+        "COMPAT-001",
+        "ORCH-003",
+        "REDUND-002",
+        "ARCH-003"
+      ],
+      "answer": 0,
+      "explanation": "A control plane should not run on a 32-bit node."
+    },
+    {
+      "category": "Audit rules",
+      "question": "Which WARNING rule flags mixed 32-bit and 64-bit nodes in one K3s cluster?",
+      "options": [
+        "MEM-003",
+        "CPU-001",
+        "ARCH-003",
+        "ARCH-002"
+      ],
+      "answer": 2,
+      "explanation": "Images must then be built for both."
+    },
+    {
+      "category": "Audit rules",
+      "question": "Which CRITICAL rule flags nodes with RAM below 1 GiB?",
+      "options": [
+        "ACCEL-003",
+        "MEM-003",
+        "MEM-001",
+        "MEM-002"
+      ],
+      "answer": 2,
+      "explanation": "High OOM risk."
+    },
+    {
+      "category": "Audit rules",
+      "question": "Which WARNING rule flags 1-2 GiB of RAM on a K3s agent?",
+      "options": [
+        "MEM-002",
+        "CPU-002",
+        "MEM-003",
+        "MEM-001"
+      ],
+      "answer": 0,
+      "explanation": "Marginal headroom."
+    },
+    {
+      "category": "Audit rules",
+      "question": "Which INFO rule flags a CPU frequency below 1 GHz?",
+      "options": [
+        "MEM-001",
+        "CPU-001",
+        "CPU-002",
+        "ARCH-001"
+      ],
+      "answer": 2,
+      "explanation": "CPU-001 is the single-core WARNING."
+    },
+    {
+      "category": "K3s",
+      "question": "What is the safest role for an ARMv7 node in a K3s cluster, if it can join at all?",
+      "options": [
+        "Server",
+        "Both server and agent",
+        "Agent, with a taint",
+        "Load balancer"
+      ],
+      "answer": 2,
+      "explanation": "Never the control plane, and kept away from incompatible workloads."
+    },
+    {
+      "category": "K3s",
+      "question": "What does a taint on a node do?",
+      "options": [
+        "Adds RAM",
+        "Encrypts traffic",
+        "Repels pods that do not tolerate it",
+        "Disables the kubelet"
+      ],
+      "answer": 2,
+      "explanation": "Only pods with a matching toleration are scheduled there."
+    },
+    {
+      "category": "Memory cliff",
+      "question": "What ratio separates a 256 GiB server from a 0.5 GiB agent?",
+      "options": [
+        "100x",
+        "2x",
+        "10x",
+        "512x"
+      ],
+      "answer": 3,
+      "explanation": "256 divided by 0.5 equals 512."
+    },
+    {
+      "category": "Memory cliff",
+      "question": "What can happen when a scheduler places a pod on a 0.5 GiB node without knowing its limits?",
+      "options": [
+        "The pod runs faster",
+        "Nothing",
+        "The pod is OOM-killed",
+        "The node grows its RAM"
+      ],
+      "answer": 2,
+      "explanation": "Out of memory kill."
+    }
+  ]
+}
