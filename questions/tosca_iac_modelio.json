@@ -10,7 +10,7 @@
         "Tool for Orchestrating Scalable Cloud Architectures",
         "Topology and Orchestration Specification for Cloud Applications"
       ],
-      "answer": 4,
+      "answer": 3,
       "explanation": "TOSCA is an open standard for describing application topologies and their orchestration."
     },
     {
